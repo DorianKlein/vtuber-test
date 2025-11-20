@@ -34,7 +34,22 @@ let model = null;
 let Live2DModel = null;
 
 onMounted(async () => {
-  // Dynamically import pixi-live2d-display to ensure window.PIXI is set first
+  // Check Core and Load if missing
+  if (!window.Live2DCubismCore) {
+      try {
+          await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = '/live2dcubismcore.min.js';
+              script.onload = resolve;
+              script.onerror = () => reject(new Error("Failed to load live2dcubismcore.min.js"));
+              document.head.appendChild(script);
+          });
+      } catch (err) {
+          console.error("Failed to load Live2D Core:", err);
+      }
+  }
+
+  // Dynamically import pixi-live2d-display
   const module = await import('pixi-live2d-display');
   Live2DModel = module.Live2DModel;
 
@@ -42,7 +57,7 @@ onMounted(async () => {
   app = new PIXI.Application({
     width: props.width,
     height: props.height,
-    backgroundAlpha: 0, // Transparent background
+    backgroundAlpha: 0,
     autoStart: true
   });
 

@@ -77,7 +77,7 @@ const remoteParams = ref({});
 
 // Assets
 // Using Haru model from a public CDN that works with pixi-live2d-display demos
-const modelUrl = 'https://cdn.jsdelivr.net/gh/guansss/pixi-live2d-display/test/assets/haru/haru_greeter_t03.model3.json';
+const modelUrl = '/models/hiyori_free_zh/runtime/hiyori_free_t08.model3.json';
 
 // Refs
 const videoElement = ref(null);
